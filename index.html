@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pedro ❤️ Ariana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="ambientParticles"></canvas>
+<canvas id="heartRain"></canvas>
+
+<audio id="music" src="assets/musica.mp3" loop></audio>
+
+<div id="loader">
+  <div class="loader-card">
+    <div class="loader-icon">❤️</div>
+    <h2>Carregando memórias...</h2>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<div class="story-bars" id="storyBars"></div>
+<button id="musicToggle" class="floating-btn music-btn" onclick="toggleMusic()" aria-label="Música">♪</button>
+<button id="prevBtn"     class="floating-btn nav-btn prev-btn" onclick="prevSlide()" aria-label="Voltar">‹</button>
+<button id="nextBtn"     class="floating-btn nav-btn next-btn" onclick="nextSlide()" aria-label="Avançar">›</button>
+
+<main class="deck" id="deck">
+<section class="slide gift-intro-fixed" data-title="Presente">
+  <div class="gift-aurora"></div>
+  <div class="gift-fixed-card glass">
+    <span class="gift-fixed-kicker">UMA SURPRESA PARA VOCÊ</span>
+    <div class="gift-fixed-stage">
+      <h2 class="gift-fixed-line intro-step-1">Oi, Ariana ❤️</h2>
+      <h2 class="gift-fixed-line intro-step-2">Hoje não é apenas<br>mais um dia.</h2>
+      <h2 class="gift-fixed-line intro-step-3">Pedro preparou<br>um presente especial<br>para você.</h2>
+    </div>
+    <button class="primary gift-fixed-button" onclick="openGift()">Abrir presente ❤️</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+       CAPA
+  ══════════════════════════════════════ -->
+  <section class="slide cover" data-title="Capa">
+    <div class="dots" id="coverDots"></div>
+    <div class="hero glass">
+      <span class="eyebrow">✦ Retrospectiva especial ✦</span>
+      <h1>Pedro<br><span style="color:var(--pink)">❤</span><br>Ariana</h1>
+      <p>Uma história sobre encontros, despedidas e segundas chances.</p>
+      <button class="primary" onclick="nextSlide()">Começar nossa história →</button>
+      <small>Toque ou arraste para avançar</small>
+    </div>
+  </section><section class="slide chapter ch-green" data-title="Prólogo">
+    <div class="content">
+      <span class="chapter-num">Prólogo</span>
+      <h2>Amor,</h2>
+      <p>isso não é apenas uma retrospectiva.</p>
+    </div>
+  </section><section class="slide text-slide accent-green" data-title="História">
+    <div class="content narrow">
+      <p style="color:var(--green);font-size:clamp(14px,3.5vw,20px);letter-spacing:1px;text-transform:uppercase;font-weight:900;margin:0 0 12px">a nossa história</p>
+      <h2>De como duas pessoas comuns construíram algo extraordinário.</h2>
+    </div>
+  </section><section class="slide chapter ch-pink" data-title="Capítulo 1">
+    <div class="content">
+      <span class="chapter-num">Capítulo 01</span>
+      <h2>O começo</h2>
+      <p>2020. O ano em que o mundo parou.</p>
+    </div>
+  </section><section class="slide photo" data-title="2020">
+    <img class="bg" src="assets/foto1.jpg" alt="">
+    <img class="main-img phone-frame" src="assets/foto1.jpg" alt="Primeira conversa">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <span class="date">2020</span>
+      <h2>Enquanto o mundo desacelerava...</h2>
+      <p>eu conheci você, Ariana.</p>
+    </div>
+  </section><section class="slide photo" data-title="Começo">
+    <img class="bg" src="assets/foto2.jpg" alt="">
+    <img class="main-img phone-frame" src="assets/foto2.jpg" alt="Começo">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <p>Naquele momento eu não imaginava.</p>
+      <h2>Mas minha história estava prestes a mudar para sempre.</h2>
+    </div>
+  </section><section class="slide dark-slide" data-title="Pausa">
+    <div class="content narrow">
+      <h2>Mas a vida tinha outros planos.</h2>
+      <p style="opacity:.7">Ainda em 2020, nós nos afastamos.</p>
+    </div>
+  </section><section class="slide dark-slide" data-title="Distância">
+    <div class="content narrow">
+      <p style="opacity:.65">Cada um seguiu seu caminho.</p>
+      <h2>E por um momento...<br>parecia que era o fim.</h2>
+    </div>
+  </section><section class="slide text-slide accent-purple" data-title="Destino">
+    <div class="content narrow">
+      <h2 style="color:var(--purple)">Mas algumas histórias se recusam a terminar.</h2>
+    </div>
+  </section><section class="slide chapter ch-cyan" data-title="Capítulo 2">
+    <div class="content">
+      <span class="chapter-num">Capítulo 02</span>
+      <h2>A segunda chance</h2>
+      <p>O tempo passou. Meses se foram.</p>
+    </div>
+  </section><section class="slide photo" data-title="Reencontro">
+    <img class="bg" src="assets/foto3.jpg" alt="">
+    <img class="main-img phone-frame" src="assets/foto3.jpg" alt="Reencontro">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <span class="date">Outubro de 2021</span>
+      <h2>A vida nos colocou frente a frente novamente.</h2>
+      <p>Como se estivesse dizendo: "Agora é a hora."</p>
+    </div>
+  </section><section class="slide text-slide accent-pink" data-title="Sentido">
+    <div class="content narrow">
+      <p style="color:var(--pink);font-weight:900;font-size:clamp(14px,3.5vw,20px);letter-spacing:1px;text-transform:uppercase;margin:0 0 12px">e naquele instante...</p>
+      <h2>tudo voltou a fazer sentido.</h2>
+    </div>
+  </section><section class="slide text-slide" data-title="Vida">
+    <div class="content narrow">
+      <p>Porque algumas pessoas passam pela nossa história.</p>
+      <h2>Mas você ficou no meu coração, Amor.</h2>
+    </div>
+  </section><section class="slide chapter ch-yellow" data-title="Namoro">
+    <div class="content">
+      <span class="chapter-num">12 de junho de 2022</span>
+      <h2>Entre milhões de pessoas...</h2>
+      <p>eu escolhi você. E você escolheu ficar.</p>
+    </div>
+  </section><section class="slide counter-slide spotify-days-card" data-title="Contador">
+    <div class="glass stats-card">
+      <span class="eyebrow">Desde 12/06/2022</span>
+      <h2>Estamos juntos há</h2>
+      <div class="big-number count-up" id="diasNamoro" data-count="1461">0</div>
+      <p>dias escrevendo a nossa história.</p>
+    </div>
+  </section>
+<section class="slide counter time-conversion spotify-conversions-card" data-title="Horas">
+  <div class="glass stats-card">
+    <span class="eyebrow">❤️ 4 ANOS DE NÓS</span>
+    <h2><span class="count-up" data-count="1461">1461</span> dias também são...</h2>
+    <div class="time-grid">
+      <div><strong><span class="count-up" data-count="35064">35.064</span></strong><span>horas</span></div>
+      <div><strong><span class="count-up" data-count="2103840">2.103.840</span></strong><span>minutos</span></div>
+      <div><strong><span class="count-up" data-count="126230400">126.230.400</span></strong><span>segundos</span></div>
+    </div>
+    <p>Ao seu lado.</p>
+  </div>
+</section>
+<section class="slide text-slide" data-title="Escolha">
+    <div class="content narrow">
+      <p>Foi o começo oficial da nossa história juntos.</p>
+      <h2>Mas parece que a vida já preparava esse momento há muito tempo.</h2>
+    </div>
+  </section><section class="slide chapter ch-orange" data-title="Capítulo 3">
+    <div class="content">
+      <span class="chapter-num">Capítulo 03</span>
+      <h2>Nos tornamos três</h2>
+      <p>Então chegou o final de 2023.</p>
+    </div>
+  </section><section class="slide photo" data-title="Gravidez">
+    <img class="bg" src="assets/foto4.jpg" alt="">
+    <img class="main-img photo-card" src="assets/foto4.jpg" alt="Ultrassom">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <span class="date">Final de 2023</span>
+      <h2>A notícia que mudaria tudo.</h2>
+      <p>Nós seríamos pais.</p>
+    </div>
+  </section><section class="slide text-slide accent-pink" data-title="Emoção">
+    <div class="content narrow">
+      <p>Lembro da emoção. Do medo. Da felicidade. Da surpresa.</p>
+      <h2>Tudo ao mesmo tempo.</h2>
+    </div>
+  </section><section class="slide photo" data-title="Espera">
+    <img class="bg" src="assets/foto5.jpg" alt="">
+    <img class="main-img phone-frame" src="assets/foto5.jpg" alt="Gestação">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <h2>Durante meses imaginamos você.</h2>
+      <p>Como seria seu sorriso, sua voz, seu jeitinho.</p>
+    </div>
+  </section><section class="slide nicolas-slide" data-title="Nicolas">
+    <div class="content">
+      <span class="chapter-num">27 de julho de 2024</span>
+      <h2 class="type">Nicolas.</h2>
+      <p>O dia mais importante das nossa história.</p>
+    </div>
+  </section><section class="slide photo" data-title="Nascimento">
+    <img class="bg" src="assets/foto6.jpg" alt="">
+    <img class="main-img photo-card" src="assets/foto6.jpg" alt="Nascimento do Nicolas">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <h2>O dia em que conhecemos Nicolas.</h2>
+      <p>Nosso maior presente.</p>
+    </div>
+  </section><section class="slide photo" data-title="Família">
+    <img class="bg" src="assets/foto7.jpg" alt="">
+    <img class="main-img photo-card" src="assets/foto7.jpg" alt="Família">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <h2>A melhor parte de você.</h2>
+      <p>A melhor parte de mim. A melhor parte de nós.</p>
+    </div>
+  </section><section class="slide text-slide accent-pink" data-title="Mãe">
+    <div class="content narrow">
+      <p>Naquele dia eu vi você se tornar mãe.</p>
+      <h2>E te admirei ainda mais.</h2>
+    </div>
+  </section><section class="slide chapter ch-purple" data-title="Capítulo 4">
+    <div class="content">
+      <span class="chapter-num">Capítulo 04</span>
+      <h2>Nosso lar</h2>
+      <p>Janeiro de 2025. Mais um sonho começou.</p>
+    </div>
+  </section><section class="slide photo" data-title="Casa">
+    <img class="bg" src="assets/foto8.jpg" alt="">
+    <img class="main-img landscape" src="assets/foto8.jpg" alt="Família em casa">
+    <div class="overlay"></div>
+    <div class="caption glass bottom">
+      <h2>Passamos a morar juntos.</h2>
+      <p>Depois de tantos capítulos, finalmente escrevemos o nosso endereço.</p>
+    </div>
+  </section><section class="slide text-slide accent-green" data-title="Parceiros">
+    <div class="content narrow">
+      <p style="color:var(--green);font-weight:900;font-size:clamp(14px,3.5vw,20px);letter-spacing:1px;text-transform:uppercase;margin:0 0 12px">lado a lado</p>
+      <h2>Corremos juntos.</h2>
+      <p>Parceiros em cada desafio da vida.</p>
+    </div>
+  </section><section class="slide text-slide accent-green" data-title="Lar">
+    <div class="content narrow">
+      <p>Pela primeira vez...</p>
+      <h2>todas as pessoas que eu mais amo estavam sob o mesmo teto.</h2>
+    </div>
+  </section><section class="slide family-names-slide" data-title="Nomes">
+    <div class="content">
+      <h2>Pedro.</h2>
+      <h2>Ariana.</h2>
+      <h2>Nicolas.</h2>
+      <span class="heart-big">❤️</span>
+      <p style="opacity:.7">Algumas pessoas chamam isso de casa.<br>Eu chamo de lar.</p>
+    </div>
+  </section><section class="slide wrapped-slide" data-title="Wrapped">
+    <div class="wrapped-card">
+      <span class="eyebrow">📊 Nossa retrospectiva</span>
+      <h2>Até aqui...</h2>
+      <ul>
+        <li><b>1</b> encontro inesperado</li>
+        <li><b>1</b> reencontro inesquecível</li>
+        <li><b>1</b> namoro no Dia dos Namorados</li>
+        <li><b>1</b> bebê perfeito chamado Nicolas</li>
+        <li><b>1</b> lar construído com amor</li>
+        <li><b>∞</b> memórias</li>
+      </ul>
+    </div>
+  </section><section class="slide stats-grid-slide" data-title="Estatísticas">
+    <div class="glass stats-card">
+      <span class="eyebrow">Números da nossa história</span>
+      <div class="mini-stats">
+        <div><strong id="diasNamoro2">0</strong><span>dias juntos</span></div>
+        <div><strong id="diasPais">0</strong><span>dias sendo pais</span></div>
+        <div><strong id="diasLar">0</strong><span>dias construindo nosso lar</span></div>
+      </div>
+    </div>
+  </section><section class="slide stat-slide" data-title="Decisão">
+    <div class="content">
+      <span class="rank">🏆 Melhor decisão</span>
+      <h2>Nos dar uma segunda chance.</h2>
+    </div>
+  </section><section class="slide stat-slide stat-green" data-title="Conquista">
+    <div class="content">
+      <span class="rank">🏆 Maior conquista</span>
+      <h2>Nossa família.</h2>
+    </div>
+  </section><section class="slide stat-slide stat-purple" data-title="Presente">
+    <div class="content">
+      <span class="rank">🏆 Maior presente</span>
+      <h2>Nicolas.</h2>
+    </div>
+  </section>
+<section class="slide memory-mural" data-title="Mural">
+  <div class="mural-bg"></div>
+  <div class="mural-header">
+    <span class="eyebrow">📸 Mural de memórias</span>
+    <h2>Momentos que também contam nossa história.</h2>
+    <p>Alguns capítulos não cabiam em palavras.</p>
+  </div>
+  <div class="mural-scroll">
+    <div class="memory-wall">
+      
+      <figure class="memory-polaroid featured" style="--r:-5deg">
+        <img src="assets/memoria29.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:4deg">
+        <img src="assets/memoria10.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-2deg">
+        <img src="assets/memoria20.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:6deg">
+        <img src="assets/memoria11.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-4deg">
+        <img src="assets/memoria30.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid featured" style="--r:3deg">
+        <img src="assets/memoria06.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:5deg">
+        <img src="assets/memoria08.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-6deg">
+        <img src="assets/memoria23.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:2deg">
+        <img src="assets/memoria01.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-3deg">
+        <img src="assets/memoria15.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:4deg">
+        <img src="assets/memoria09.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-5deg">
+        <img src="assets/memoria16.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid featured" style="--r:-5deg">
+        <img src="assets/memoria24.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:4deg">
+        <img src="assets/memoria25.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-2deg">
+        <img src="assets/memoria22.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:6deg">
+        <img src="assets/memoria14.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-4deg">
+        <img src="assets/memoria26.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:3deg">
+        <img src="assets/memoria28.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:5deg">
+        <img src="assets/memoria07.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid featured" style="--r:-6deg">
+        <img src="assets/memoria17.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:2deg">
+        <img src="assets/memoria27.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-3deg">
+        <img src="assets/memoria19.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:4deg">
+        <img src="assets/memoria12.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-5deg">
+        <img src="assets/memoria04.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-5deg">
+        <img src="assets/memoria18.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:4deg">
+        <img src="assets/memoria03.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid featured" style="--r:-2deg">
+        <img src="assets/memoria02.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:6deg">
+        <img src="assets/memoria32.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-4deg">
+        <img src="assets/memoria13.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:3deg">
+        <img src="assets/memoria05.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:5deg">
+        <img src="assets/memoria31.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+      <figure class="memory-polaroid" style="--r:-6deg">
+        <img src="assets/memoria21.jpg" alt="Memória de Pedro e Ariana">
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="slide music-capsule-clean" data-title="Nossa Trilha Sonora">
+  <div class="capsule-open-effect"></div>
+
+  <div class="clean-capsule-head glass">
+    <span>✦ Nossa trilha sonora ✦</span>
+    <h2>2020 → 2026</h2>
+  </div>
+
+  <div class="clean-capsule-carousel" id="cleanCapsuleCarousel">
+
+    <article class="clean-year-card active-year green">
+      <h3>2020</h3>
+      <p>O mundo parou.<br>Você chegou.</p>
+      <div class="clean-track">
+        <span class="track-icon">♫</span>
+        <div><strong>O Nosso Santo Bateu</strong><small>Matheus & Kauan</small></div>
+        <span class="eq">▂▄▆</span>
+      </div>
+    </article>
+
+    <article class="clean-year-card silence">
+      <h3>2021</h3>
+      <p>Um vazio.<br>Um silêncio necessário.</p>
+      <div class="clean-track empty">
+        <span class="track-icon">—</span>
+        <div><strong>Sem música</strong><small>Nosso afastamento</small></div>
+      </div>
+    </article>
+
+    <article class="clean-year-card yellow">
+      <h3>2022</h3>
+      <p>12 de junho.<br>Oficialmente nossos.</p>
+      <div class="clean-track">
+        <span class="track-icon">♫</span>
+        <div><strong>Vício de Amor</strong><small>Delacruz</small></div>
+        <span class="eq">▂▆▄</span>
+      </div>
+    </article>
+
+    <article class="clean-year-card orange">
+      <h3>2023</h3>
+      <p>O amor começou<br>a curar tudo.</p>
+      <div class="clean-track">
+        <span class="track-icon">♫</span>
+        <div><strong>Amor que Cura</strong><small>Cris MC</small></div>
+        <span class="eq">▆▄▂</span>
+      </div>
+    </article>
+
+    <article class="clean-year-card blue">
+      <h3>2024</h3>
+      <p>Nicolas chegou.<br>Nosso mundo mudou.</p>
+      <div class="clean-track">
+        <span class="track-icon">♫</span>
+        <div><strong>Sereno</strong><small>Guilherme de Sá</small></div>
+        <span class="eq">▄▆▂</span>
+      </div>
+    </article>
+
+    <article class="clean-year-card pink">
+      <h3>2025</h3>
+      <p>Casa, rotina<br>e família.</p>
+      <div class="clean-track">
+        <span class="track-icon">♫</span>
+        <div><strong>Afrodite</strong><small>Delacruz</small></div>
+        <span class="eq">▂▆▆</span>
+      </div>
+    </article>
+
+    <article class="clean-year-card future">
+      <h3>2026</h3>
+      <p>A trilha continua.<br>Agora escrita por nós.</p>
+      <div class="clean-track">
+        <span class="track-icon">∞</span>
+        <div><strong>Nossa caminhada</strong><small>Pedro, Ariana & Nicolas</small></div>
+        <span class="eq">▆▆▆</span>
+      </div>
+    </article>
+
+  </div>
+
+  <button class="clean-arrow clean-prev" onclick="cleanCapsulePrev()">‹</button>
+  <button class="clean-arrow clean-next" onclick="cleanCapsuleNext()">›</button>
+
+  <div class="clean-capsule-foot glass">
+    <span id="cleanCapsuleIndex">1 / 7</span>
+    <small>Arraste para o lado</small>
+  </div>
+</section>
+
+
+
+
+
+<section class="slide spotify-manual-slide" data-title="Vício de Amor">
+  <div class="spotify-manual-bg"></div>
+
+  <div class="spotify-manual-header glass">
+    <span class="spotify-status">♪ tocando agora</span>
+    <h2>Vício de Amor</h2>
+    <p>Delacruz</p>
+    <div class="spotify-mini-line"><span></span></div>
+  </div>
+
+  <div class="manual-carousel-shell">
+    <button class="manual-arrow manual-prev" onclick="manualSpotifyPrev()" aria-label="Foto anterior">‹</button>
+
+    <div class="manual-carousel" id="spotifyManualCarousel">
+      
+        <article class="manual-memory-card">
+          <img src="assets/memoria01.jpg" alt="Memória 1">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria02.jpg" alt="Memória 2">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria03.jpg" alt="Memória 3">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria04.jpg" alt="Memória 4">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria05.jpg" alt="Memória 5">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria06.jpg" alt="Memória 6">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria07.jpg" alt="Memória 7">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria08.jpg" alt="Memória 8">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria09.jpg" alt="Memória 9">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria10.jpg" alt="Memória 10">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria11.jpg" alt="Memória 11">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria12.jpg" alt="Memória 12">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria13.jpg" alt="Memória 13">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria14.jpg" alt="Memória 14">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria15.jpg" alt="Memória 15">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria16.jpg" alt="Memória 16">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria17.jpg" alt="Memória 17">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria18.jpg" alt="Memória 18">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria19.jpg" alt="Memória 19">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria20.jpg" alt="Memória 20">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria21.jpg" alt="Memória 21">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria22.jpg" alt="Memória 22">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria23.jpg" alt="Memória 23">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria24.jpg" alt="Memória 24">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria25.jpg" alt="Memória 25">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria26.jpg" alt="Memória 26">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria27.jpg" alt="Memória 27">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria28.jpg" alt="Memória 28">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria29.jpg" alt="Memória 29">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria30.jpg" alt="Memória 30">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria31.jpg" alt="Memória 31">
+        </article>
+        <article class="manual-memory-card">
+          <img src="assets/memoria32.jpg" alt="Memória 32">
+        </article>
+    </div>
+
+    <button class="manual-arrow manual-next" onclick="manualSpotifyNext()" aria-label="Próxima foto">›</button>
+  </div>
+
+  <div class="manual-counter glass">
+    <span id="manualSpotifyIndex">1</span> / 32
+  </div>
+
+  <div class="spotify-manual-caption glass">
+    <span class="eyebrow">Nossa trilha</span>
+    <h2>Algumas memórias também têm som.</h2>
+    <p>Arraste para o lado para passar as fotos.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+       CÁPSULA DO TEMPO
+  ══════════════════════════════════════ -->
+
+
+<section class="slide dark-slide" data-title="Final">
+    <div class="content narrow">
+      <h2>Amor...</h2>
+      <p style="opacity:.75">Se eu pudesse voltar para 2020, sabendo de tudo que aconteceria...</p>
+    </div>
+  </section><section class="slide text-slide accent-green" data-title="Tudo de novo">
+    <div class="content narrow">
+      <h2 style="color:var(--green)">Eu viveria tudo novamente.</h2>
+      <p>Cada encontro. Cada despedida. Cada reencontro.</p>
+    </div>
+  </section><section class="slide text-slide accent-pink" data-title="Até nós">
+    <div class="content narrow">
+      <p style="opacity:.75">Porque cada passo me trouxe até aqui.</p>
+      <h2>Até você. Até nós.</h2>
+    </div>
+  </section><section class="slide dark-slide" data-title="Obrigado">
+    <div class="content narrow">
+      <p>Obrigado por acreditar em nós.</p>
+      <p>Obrigado por me escolher.</p>
+      <p>Obrigado por me dar o privilégio de viver essa história ao seu lado.</p>
+    </div>
+  </section><section class="slide text-slide accent-pink" data-title="Amor">
+    <div class="content narrow">
+      <p>Obrigado por me dar o Nicolas.</p>
+      <p>Obrigado por transformar uma segunda chance...</p>
+      <h2>na melhor decisão da minha história.</h2>
+    </div>
+  </section>
+<section class="slide stat anniversary" data-title="4 anos">
+  <div class="content">
+    <span class="rank">❤️ 4 ANOS DE NÓS</span>
+    <h2>Feliz 4 anos juntos.</h2>
+    <p>Do primeiro oi até a família que construímos.</p>
+  </div>
+</section>
+
+<section class="slide stat valentines" data-title="Dia dos Namorados">
+  <div class="content">
+    <span class="rank">❤️ Para você, Amor</span>
+    <h2>Feliz Dia dos Namorados.</h2>
+    <p>Eu escolheria você de novo. Em todos os anos da minha história.</p>
+  </div>
+</section>
+
+<section class="slide photo ultra-photo" data-title="Mundo mudou">
+    <img class="bg" src="assets/foto6.jpg" alt="">
+    <img class="main-img photo-card ultra-kenburns" src="assets/foto6.jpg" alt="Nicolas recém-nascido">
+    <div class="overlay strong"></div>
+    <div class="caption glass bottom ultra-caption">
+      <span class="date">27 de julho de 2024</span><h2>O dia em que conhecemos nosso maior amor.</h2>
+    </div>
+  </section>
+
+  <section class="slide photo ultra-photo" data-title="Dois para três">
+    <img class="bg" src="assets/foto7.jpg" alt="">
+    <img class="main-img photo-card ultra-kenburns" src="assets/foto7.jpg" alt="Família">
+    <div class="overlay strong"></div>
+    <div class="caption glass bottom ultra-caption">
+      <h2>Tudo o que sonhamos...</h2><p>agora cabe nesse abraço.</p>
+    </div>
+  </section>
+
+  <section class="slide finale ultra-ending" data-title="Escolher vocês">
+    <img class="bg" src="assets/foto9.jpg" alt="">
+    <img class="ultra-full-photo" src="assets/foto9.jpg" alt="Pedro, Ariana e Nicolas">
+    <div class="overlay strong"></div>
+    <div class="final-card glass ultra-final-card">
+      <h2>Eu escolheria você.</h2><p>Escolheria nossa história.<br>Escolheria nossa família.<br>Em todas as vidas.</p>
+    </div>
+  </section>
+<section class="slide finale ultra-heart-final" data-title="Final">
+    <img class="bg" src="assets/foto9.jpg" alt="">
+    <img class="main-img finale-img" src="assets/foto9.jpg" alt="Pedro, Ariana e Nicolas">
+    <div class="overlay strong"></div>
+    <div class="final-card glass">
+      <h2>
+        <span style="color:var(--green)">Pedro</span>
+        <span style="color:var(--pink)">❤️</span>
+        <span style="color:var(--yellow)">Ariana</span>
+        <span style="color:var(--pink)">❤️</span>
+        <span style="color:var(--cyan)">Nicolas</span>
+      </h2>
+      <p>Desde 2020, escrevendo nossa melhor história.</p>
+      <h3 style="color:var(--pink);margin-top:14px">Eu te amo, Amor. ❤️</h3>
+      <button class="primary" onclick="restartStory()">Rever nossa história</button>
+      <small>Continua... 👨‍👩‍👦❤️</small>
+    </div>
+  </section></main>
+
+<div class="tap-left" onclick="prevSlide()"></div>
+<div class="tap-right" onclick="nextSlide()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

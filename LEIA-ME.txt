@@ -1,0 +1,2 @@
+Arquivos prontos para GitHub Pages.
+Envie index.html, script.js, style.css, estilo.css e a pasta assets para a raiz do repositório.
